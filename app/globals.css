@@ -1,26 +1,317 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-black: #242021;
+  --color-white: #ffffff;
+  --color-espresso: #4a1a03;
+  --color-mocha: #5e3420;
+  --color-latte: #e8c9a0;
+  --color-paper: #faf5ea;
+  --font-sans: var(--font-kumbh-sans);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ---------- Page: paper ground (spans behind the navbar too) ---------- */
+
+html {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html::-webkit-scrollbar {
+  display: none;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  position: relative;
+  color: var(--color-black);
+  background-color: var(--color-paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.29 0 0 0 0 0.16 0 0 0 0 0.06 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  background-repeat: repeat;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("/assets/paper-pattern.png");
+  background-size: 240px 240px;
+  background-repeat: repeat;
+  opacity: 0.14;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-enter] .e-arch {
+    animation: arch-rise 1s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  [data-enter] .e-cup {
+    animation: cup-pop 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) 0.6s both;
+  }
+  [data-enter] .e-roll {
+    animation: roll-in 0.9s ease-out both;
+    animation-delay: var(--roll-delay, 0.7s);
+  }
+  [data-enter] .e-badge {
+    animation: badge-in 1s cubic-bezier(0.34, 1.56, 0.64, 1) 1.7s both;
+  }
+  [data-enter] .e-badge-ring {
+    animation: badge-spin 22s linear infinite;
+    animation-delay: 2.4s;
+  }
+  [data-enter] .e-frame {
+    animation: frame-in 0.75s cubic-bezier(0.22, 1, 0.36, 1) 2.1s both;
+  }
+  [data-enter] .e-line {
+    animation: line-bounce 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  [data-enter] .e-line-1 {
+    animation-delay: 0s;
+  }
+  [data-enter] .e-line-2 {
+    animation-delay: 0.22s;
+  }
+  [data-enter] .e-copy {
+    animation: bounce-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both;
+  }
+  [data-enter] .e-buttons {
+    animation: bounce-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.95s both;
+  }
+  [data-enter] .e-ticker {
+    animation: ticker-in 0.7s ease-out 3.1s both;
+  }
+}
+
+@keyframes arch-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(14%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cup-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.85);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes roll-in {
+  0% {
+    opacity: 0;
+    transform: translateX(var(--roll-x, -40px)) rotate(var(--roll-r, -60deg)) scale(0.6);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) rotate(var(--roll-final, 0deg)) scale(1);
+  }
+}
+
+@keyframes badge-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+  75% {
+    transform: scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes badge-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes frame-in {
+  0% {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes line-bounce {
+  0% {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(-14%);
+  }
+  75% {
+    transform: translateY(5%);
+  }
+  88% {
+    transform: translateY(-2%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounce-in {
+  0% {
+    opacity: 0;
+    transform: translateY(26px) scale(0.92);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(-8px) scale(1.04);
+  }
+  75% {
+    transform: translateY(3px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ticker-in {
+  0% {
+    opacity: 0;
+    transform: translateY(calc(var(--ticker-rest, 0%) + 16px));
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(var(--ticker-rest, 0%));
+  }
+}
+
+@keyframes marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.e-ticker-track {
+  animation: var(--marquee, marquee-left) 26s linear 3.8s infinite;
+}
+
+/* ---------- Below-the-fold section reveals: one distinct style each ---------- */
+
+[data-reveal] {
+  opacity: 0;
+}
+
+[data-reveal="heading-rise"] {
+  transform: translateY(16px);
+  transition:
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.4s ease-out;
+}
+[data-reveal="heading-rise"][data-visible] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-reveal="fade-up"] {
+  transform: translateY(28px);
+  transition:
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.55s ease-out;
+}
+[data-reveal="fade-up"][data-visible] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-reveal="scale-in"] {
+  transform: scale(0.94);
+  transition:
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.55s ease-out;
+}
+[data-reveal="scale-in"][data-visible] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-enter] * {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  [data-enter] .e-ticker {
+    transform: translateY(var(--ticker-rest, 0%)) !important;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+}
+
+/* Lenis recommended CSS: https://github.com/darkroomengineering/lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch],
+.lenis [data-lenis-prevent-vertical],
+.lenis [data-lenis-prevent-horizontal] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+.lenis.lenis-autoToggle {
+  transition-property: overflow;
+  transition-duration: 1ms;
+  transition-behavior: allow-discrete;
 }

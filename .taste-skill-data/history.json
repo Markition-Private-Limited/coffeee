@@ -1,0 +1,28 @@
+{
+ "photos": [
+  {
+   "trade": "cafe",
+   "draft": true,
+   "lead": null,
+   "ids": [],
+   "sections": [
+    "menu",
+    "menu",
+    "menu",
+    "menu",
+    "menu",
+    "menu",
+    "story",
+    "gallery",
+    "gallery",
+    "gallery",
+    "gallery",
+    "teaser"
+   ],
+   "seed": "coffeeplanet1",
+   "at": "2026-12-11T14:29:05.615Z"
+  }
+ ],
+ "palettes": [],
+ "types": []
+}

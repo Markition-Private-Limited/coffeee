@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd \"d:/projects/CoffeePlanet\" && rmdir coffee-planet 2>&1; ls -la)",
+      "Bash(npx tsc *)",
+      "Bash(npm run *)",
+      "PowerShell(Get-NetTCPConnection -LocalPort 3000 -ErrorAction SilentlyContinue | Select-Object -ExpandProperty OwningProcess -Unique | ForEach-Object { Stop-Process -Id $_ -Force -ErrorAction SilentlyContinue })",
+      "Bash(ls \"/c/Users/SK/.claude/plugins/cache/taste-skill/taste-skill/2.5.1/\")",
+      "Read(//c/Users/SK/.claude/plugins/cache/taste-skill/taste-skill/2.5.1/**)",
+      "Bash(pkill -f \"serve out\")",
+      "Bash(node __TRACKED_VAR__/scripts/shoot.mjs --url http://127.0.0.1:4196/ --w 900 --h 500 --out shots/buttons.png --profile .taste-skill/chrome-btn2 --no-tiles)",
+      "Bash(tail -40 /tmp/nextdev.log)",
+      "Read(//tmp/**)",
+      "Bash(node __TRACKED_VAR__/scripts/shoot.mjs --url http://localhost:3000/ --w 1440 --out /tmp/ticker-prominent.png --profile C:/Users/SK/AppData/Local/Temp/claude/chrome-prom1 --tiles /tmp/promtiles)",
+      "Bash(node __TRACKED_VAR__/scripts/shoot.mjs --url http://localhost:3000/ --w 390 --out /tmp/footer-mobile.png --profile C:/Users/SK/AppData/Local/Temp/claude/chrome-foot2 --tiles /tmp/foottiles2)",
+      "Bash(node __TRACKED_VAR__/scripts/shoot.mjs --url http://localhost:3000 --w 1440 --out shots/full-check-1440.png --profile /c/Users/SK/AppData/Local/Temp/claude/chrome-footer-logo)",
+      "Read(//c/Users/SK/.claude/skills/animate/**)",
+      "Bash(node __TRACKED_VAR__/scripts/shoot.mjs --url http://localhost:3000 --w 1440 --out shots/wipes-check-1440.png --profile /c/Users/SK/AppData/Local/Temp/claude/chrome-footer-logo)",
+      "Bash(curl -s http://localhost:3000)",
+      "Bash(curl -s \"http://localhost:3000/_next/static/chunks/%5Broot-of-the-server%5D__0upf6mbuz466l._.css\" -o /tmp/compiled.css)",
+      "Bash(node debug-cdp.mjs)",
+      "Bash(node __TRACKED_VAR__/scripts/shoot.mjs --url http://localhost:3000 --w 1440 --out shots/final-headings.png --profile /c/Users/SK/AppData/Local/Temp/claude/chrome-footer-logo)"
+    ]
+  },
+  "enabledPlugins": {
+    "impeccable@impeccable": true
+  }
+}
