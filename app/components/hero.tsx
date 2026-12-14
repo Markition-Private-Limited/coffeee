@@ -73,10 +73,10 @@ export default function Hero() {
       data-enter
       className="relative isolate overflow-hidden"
     >
-      <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-16 px-6 py-24 sm:px-10 lg:min-h-[calc(100vh-72px)] lg:grid-cols-2 lg:items-center lg:gap-10 lg:py-16 lg:px-16">
+      <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-10 px-6 py-10 sm:gap-12 sm:px-10 sm:py-14 desktop:grid-cols-2 desktop:items-center desktop:gap-10 desktop:py-16 desktop:px-16">
         {/* Text column */}
-        <div className="flex max-w-2xl flex-col items-start gap-6">
-          <h1 className="text-6xl leading-[0.95] font-extrabold tracking-tight text-espresso sm:text-7xl lg:text-8xl">
+        <div className="flex max-w-2xl flex-col items-start gap-5 sm:gap-6">
+          <h1 className="text-5xl leading-[0.95] font-extrabold tracking-tight text-espresso sm:text-7xl desktop:text-8xl">
             <span className="block overflow-hidden pb-1">
               <span className="e-line e-line-1 block">Coffee worth</span>
             </span>
@@ -115,7 +115,7 @@ export default function Hero() {
         </div>
 
         {/* Visual stack */}
-        <div className="relative mx-auto w-full max-w-[420px] lg:mx-0 lg:ml-auto lg:max-w-[460px]">
+        <div className="relative mx-auto w-full max-w-[360px] sm:max-w-[440px] desktop:mx-0 desktop:ml-auto desktop:max-w-[460px]">
           <div className="relative aspect-[4/5] w-full">
             {/* Arch */}
             <div className="e-arch absolute inset-x-[5%] bottom-0 h-[83%] rounded-t-[999px] bg-espresso/85" />
@@ -217,8 +217,9 @@ export default function Hero() {
               </CupRubberband>
             </div>
 
-            {/* Rotating badge */}
-            <div className="e-badge absolute top-[0%] left-[70%] h-20 w-20 sm:h-24 sm:w-24">
+            {/* Rotating badge — attached to the arch's top corner on tablet
+                portrait; pinned back to its original spot on desktop. */}
+            <div className="e-badge absolute top-[0%] left-[70%] h-20 w-20 sm:top-[10%] sm:left-[76%] sm:h-28 sm:w-28 desktop:top-[0%]! desktop:left-[70%]! desktop:h-24! desktop:w-24!">
               <div className="relative h-full w-full rounded-full bg-latte shadow-lg ring-4 ring-white">
                 <svg
                   viewBox="0 0 200 200"
@@ -247,8 +248,9 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* Phone photo slot */}
-            <div className="e-frame absolute bottom-[2%] right-[1%] w-[15%] max-w-[64px]">
+            {/* Phone photo slot — stays in its small corner slot at every
+                breakpoint, same as on mobile and desktop. */}
+            <div className="e-frame absolute right-[1%] bottom-[2%] w-[15%] max-w-[64px]">
               <div className="aspect-[9/19] w-full rounded-[0.9rem] border-[3px] border-black bg-black p-0.5 shadow-2xl">
                 <div className="relative h-full w-full overflow-hidden rounded-[0.6rem] bg-latte">
                   {/* Client to supply a real photo here */}
@@ -262,7 +264,7 @@ export default function Hero() {
       </div>
 
       {/* Ticker */}
-      <div className="relative z-10 mx-auto -mt-8 w-full max-w-[1500px] px-4 pb-14 sm:px-8 lg:max-w-none lg:px-16 lg:pb-16">
+      <div className="relative z-10 mx-auto -mt-4 w-full max-w-[1500px] px-4 pb-10 sm:-mt-6 sm:px-8 sm:pb-12 desktop:-mt-8! desktop:max-w-none desktop:px-16 desktop:pb-16">
         <div className="relative flex flex-col gap-3">
           <div className="w-[110%] -translate-x-[5%] -rotate-3">
             <Ticker tone="dark" />

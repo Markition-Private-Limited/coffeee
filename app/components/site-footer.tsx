@@ -53,7 +53,7 @@ export default function SiteFooter() {
       <div className="mx-auto max-w-[1400px] px-6 pt-16 pb-10 sm:px-10 lg:px-16 lg:pt-20">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
           <div className="flex flex-col gap-5">
-            <LogoMark className="h-10 w-auto text-white" />
+            <LogoMark className="h-10 w-auto self-start text-white" />
             <p className="max-w-[26ch] text-white/60">
               Small-batch beans roasted close by, pastries made the same morning.
             </p>

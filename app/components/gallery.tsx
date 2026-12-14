@@ -3,7 +3,9 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import Reveal from "./reveal";
-import { GALLERY_ITEMS, type GalleryItem } from "./home-data";
+import { GALLERY_MEDIA, type GalleryMedia } from "./home-data";
+
+const TEASER_ITEMS = GALLERY_MEDIA.slice(0, 6);
 
 function PlayIcon() {
   return (
@@ -19,7 +21,7 @@ function GalleryTile({
   onOpen,
   delayMs,
 }: {
-  item: GalleryItem;
+  item: GalleryMedia;
   onOpen: () => void;
   delayMs?: number;
 }) {
@@ -49,7 +51,7 @@ function GalleryTile({
       variant="scale-in"
       delayMs={delayMs}
       className={`group mb-4 break-inside-avoid overflow-hidden rounded-2xl sm:mb-5 ${
-        item.orientation === "portrait" ? "aspect-[3/4]" : "aspect-[4/3]"
+        item.orientation === "vertical" ? "aspect-[3/4]" : "aspect-[4/3]"
       }`}
     >
       <button
@@ -58,7 +60,20 @@ function GalleryTile({
         aria-label={`Open ${item.alt}`}
         className="relative block h-full w-full cursor-pointer"
       >
-        {item.src ? (
+        {item.type === "video" ? (
+          <video
+            ref={videoRef}
+            className="h-full w-full object-cover"
+            poster={item.poster}
+            muted
+            loop
+            playsInline
+            preload="none"
+            aria-hidden
+          >
+            <source src={item.src} type="video/mp4" />
+          </video>
+        ) : (
           <Image
             src={item.src}
             alt={item.alt}
@@ -66,11 +81,9 @@ function GalleryTile({
             sizes="(min-width: 1024px) 32vw, 48vw"
             className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
           />
-        ) : (
-          <div className="absolute inset-0 bg-espresso" />
         )}
 
-        {item.kind === "video" && (
+        {item.type === "video" && (
           <div className="absolute inset-0 flex items-center justify-center bg-black/10">
             <PlayIcon />
           </div>
@@ -80,7 +93,7 @@ function GalleryTile({
   );
 }
 
-function Lightbox({ item, onClose }: { item: GalleryItem; onClose: () => void }) {
+function Lightbox({ item, onClose }: { item: GalleryMedia; onClose: () => void }) {
   useEffect(() => {
     function handleKey(e: KeyboardEvent) {
       if (e.key === "Escape") onClose();
@@ -99,18 +112,22 @@ function Lightbox({ item, onClose }: { item: GalleryItem; onClose: () => void })
     >
       <div
         className="relative max-h-[85vh] w-full max-w-3xl overflow-hidden rounded-2xl"
-        style={{ aspectRatio: item.orientation === "portrait" ? "3 / 4" : "4 / 3" }}
+        style={{ aspectRatio: item.orientation === "vertical" ? "3 / 4" : "4 / 3" }}
         onClick={(e) => e.stopPropagation()}
       >
-        {item.src ? (
-          <Image src={item.src} alt={item.alt} fill sizes="90vw" className="object-cover" />
+        {item.type === "video" ? (
+          <video
+            className="h-full w-full object-cover"
+            poster={item.poster}
+            autoPlay
+            muted
+            loop
+            playsInline
+          >
+            <source src={item.src} type="video/mp4" />
+          </video>
         ) : (
-          <div className="absolute inset-0 bg-espresso" />
-        )}
-        {item.kind === "video" && (
-          <div className="absolute inset-0 flex items-center justify-center bg-black/10">
-            <PlayIcon />
-          </div>
+          <Image src={item.src} alt={item.alt} fill sizes="90vw" className="object-cover" />
         )}
       </div>
       <button
@@ -147,15 +164,15 @@ export default function Gallery() {
             </Reveal>
           </div>
 
-          <button
-            type="button"
+          <a
+            href="/gallery"
             className="group relative isolate inline-flex shrink-0 items-center gap-2 overflow-hidden rounded-full border-2 border-espresso px-6 py-3 text-sm font-semibold text-espresso transition-[transform,color] duration-150 ease-out hover:-translate-y-0.5 hover:text-white active:translate-y-0"
           >
             <span
               aria-hidden
               className="absolute inset-0 -z-10 origin-left -skew-x-12 scale-x-0 bg-espresso transition-transform duration-500 ease-out group-hover:scale-x-110"
             />
-            <span className="relative">View all</span>
+            <span className="relative">View gallery</span>
             <svg
               viewBox="0 0 16 16"
               className="relative h-3.5 w-3.5 transition-transform duration-150 ease-out group-hover:translate-x-1"
@@ -169,11 +186,11 @@ export default function Gallery() {
                 strokeLinejoin="round"
               />
             </svg>
-          </button>
+          </a>
         </div>
 
         <div className="mt-10 columns-2 gap-4 sm:gap-5 lg:columns-3">
-          {GALLERY_ITEMS.map((item, i) => (
+          {TEASER_ITEMS.map((item, i) => (
             <GalleryTile
               key={item.alt}
               item={item}
@@ -185,7 +202,7 @@ export default function Gallery() {
       </div>
 
       {openIndex !== null && (
-        <Lightbox item={GALLERY_ITEMS[openIndex]} onClose={() => setOpenIndex(null)} />
+        <Lightbox item={TEASER_ITEMS[openIndex]} onClose={() => setOpenIndex(null)} />
       )}
     </section>
   );

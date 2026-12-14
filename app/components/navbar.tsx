@@ -1,23 +1,78 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LogoMark } from "./logo-mark";
 
 const LINKS = [
-  { label: "Menu", href: "#menu" },
-  { label: "Beans", href: "#beans" },
-  { label: "Locations", href: "#locations" },
-  { label: "Contact", href: "#contact" },
+  { label: "Menu", href: "/menu" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "Beans", href: "/#beans" },
+  { label: "Location", href: "/location" },
 ];
 
-export default function Navbar() {
+export default function Navbar({
+  stickyExtra,
+}: {
+  // Extra content (e.g. category tabs) rendered inside the same sticky bar,
+  // right under the nav row, so it rides along with the hide/show animation.
+  stickyExtra?: React.ReactNode;
+}) {
   const [open, setOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const navRowRef = useRef<HTMLDivElement>(null);
+  const [navRowHeight, setNavRowHeight] = useState(0);
+
+  useEffect(() => {
+    // Hidden while any scroll is in flight; a short idle gap after it stops
+    // slides the bar back in. Open mobile menu is left alone, so it never
+    // gets yanked offscreen mid-interaction.
+    let idleTimer: ReturnType<typeof setTimeout>;
+
+    function handleScroll() {
+      if (open) return;
+      setHidden(true);
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(() => setHidden(false), 25);
+    }
+
+    // Lenis drives the real scroll under the hood, so window's native
+    // "scroll" event doesn't fire reliably — listen to both.
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.__lenis?.on("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.__lenis?.off("scroll", handleScroll);
+      clearTimeout(idleTimer);
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (!stickyExtra) return;
+    function measure() {
+      if (navRowRef.current) setNavRowHeight(navRowRef.current.offsetHeight);
+    }
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [stickyExtra]);
 
   return (
-    <header className="sticky top-0 z-50 bg-transparent">
-      <div className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-4 sm:px-10 lg:px-16">
+    <header
+      style={
+        stickyExtra
+          ? { transform: hidden ? `translateY(-${navRowHeight}px)` : "translateY(0)" }
+          : undefined
+      }
+      className={`sticky top-0 z-50 bg-paper/35 backdrop-blur-lg transition-[translate,transform] duration-300 ease-out motion-reduce:transition-none motion-reduce:translate-y-0 ${
+        stickyExtra ? "" : hidden ? "-translate-y-full" : "translate-y-0"
+      }`}
+    >
+      <div
+        ref={navRowRef}
+        className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-4 sm:px-10 lg:px-16"
+      >
         <a
-          href="#"
+          href="/"
           aria-label="Coffee Planet"
           className="flex items-center text-espresso transition-opacity hover:opacity-80"
         >
@@ -39,7 +94,7 @@ export default function Navbar() {
 
         <div className="hidden lg:block">
           <a
-            href="#visit"
+            href="/location"
             className="rounded-full bg-espresso px-6 py-2.5 text-sm font-semibold text-white transition-transform duration-150 ease-out hover:-translate-y-0.5 active:translate-y-0"
           >
             Find us
@@ -72,7 +127,7 @@ export default function Navbar() {
       </div>
 
       <div
-        className={`grid overflow-hidden border-t border-espresso/10 transition-[grid-template-rows] duration-300 ease-out lg:hidden ${
+        className={`grid overflow-hidden border-t border-espresso/10 bg-paper transition-[grid-template-rows] duration-300 ease-out lg:hidden ${
           open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
         }`}
       >
@@ -89,7 +144,7 @@ export default function Navbar() {
               </a>
             ))}
             <a
-              href="#visit"
+              href="/location"
               onClick={() => setOpen(false)}
               className="mt-2 rounded-full bg-espresso px-6 py-3 text-center text-sm font-semibold text-white"
             >
@@ -98,6 +153,8 @@ export default function Navbar() {
           </nav>
         </div>
       </div>
+
+      {stickyExtra}
     </header>
   );
 }
