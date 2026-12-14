@@ -23,27 +23,33 @@ export default function Navbar({
   const [navRowHeight, setNavRowHeight] = useState(0);
 
   useEffect(() => {
-    // Hidden while any scroll is in flight; a short idle gap after it stops
-    // slides the bar back in. Open mobile menu is left alone, so it never
-    // gets yanked offscreen mid-interaction.
-    let idleTimer: ReturnType<typeof setTimeout>;
+    // Hidden while the scroll position is actually changing; a sustained
+    // idle gap slides the bar back in. Polled against window.scrollY every
+    // animation frame instead of debounced off scroll-event gaps: on touch
+    // devices, inertial scrolling can leave uneven gaps between the events
+    // that exceed the idle delay before motion has really settled, which
+    // made the bar flicker in and out before its final reveal. Open mobile
+    // menu is left alone, so it never gets yanked offscreen mid-interaction.
+    let frameId: number;
+    let lastY = window.scrollY;
+    let idleSince = performance.now();
+    const IDLE_MS = 150;
 
-    function handleScroll() {
-      if (open) return;
-      setHidden(true);
-      clearTimeout(idleTimer);
-      idleTimer = setTimeout(() => setHidden(false), 150);
+    function tick(now: number) {
+      if (!open) {
+        const y = window.scrollY;
+        if (Math.abs(y - lastY) > 0.5) {
+          setHidden(true);
+          idleSince = now;
+        } else if (now - idleSince >= IDLE_MS) {
+          setHidden(false);
+        }
+        lastY = y;
+      }
+      frameId = requestAnimationFrame(tick);
     }
-
-    // Lenis drives the real scroll under the hood, so window's native
-    // "scroll" event doesn't fire reliably — listen to both.
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    window.__lenis?.on("scroll", handleScroll);
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      window.__lenis?.off("scroll", handleScroll);
-      clearTimeout(idleTimer);
-    };
+    frameId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frameId);
   }, [open]);
 
   useEffect(() => {
