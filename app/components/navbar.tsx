@@ -32,7 +32,7 @@ export default function Navbar({
       if (open) return;
       setHidden(true);
       clearTimeout(idleTimer);
-      idleTimer = setTimeout(() => setHidden(false), 25);
+      idleTimer = setTimeout(() => setHidden(false), 150);
     }
 
     // Lenis drives the real scroll under the hood, so window's native
