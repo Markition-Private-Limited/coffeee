@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { LogoMark } from "./logo-mark";
 
 const LINKS = [
+  { label: "Home", href: "/" },
   { label: "Menu", href: "/menu" },
   { label: "Gallery", href: "/gallery" },
   { label: "Location", href: "/location" },

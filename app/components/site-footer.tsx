@@ -44,11 +44,17 @@ function SocialLink({
 
 export default function SiteFooter() {
   return (
-    <footer className="relative overflow-hidden bg-black text-white">
+    <footer className="relative overflow-hidden bg-espresso text-white">
       <div
         aria-hidden
         className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent"
       />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute top-1/2 left-1/2 w-[70vw] max-w-[760px] -translate-x-1/2 -translate-y-1/2 py-16"
+      >
+        <LogoMark className="h-auto w-full text-white opacity-[0.06]" />
+      </div>
 
       <div className="mx-auto max-w-[1400px] px-6 pt-16 pb-10 sm:px-10 lg:px-16 lg:pt-20">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
