@@ -173,7 +173,7 @@ export const FULL_MENU: MenuCategory[] = [
         description: "Steeped eighteen hours, served over ice.",
         price: "Rs 800",
         tags: ["Bestseller", "Iced"],
-        photo: "/assets/bean.png",
+        photo: "/assets/bean.webp",
       },
       {
         name: "Iced Mocha",
@@ -239,7 +239,7 @@ export const FULL_MENU: MenuCategory[] = [
           { label: "L", price: "Rs 1,000" },
         ],
         tags: ["Bestseller"],
-        photo: "/assets/bean.png",
+        photo: "/assets/bean.webp",
       },
       {
         name: "Vanilla Bean Frappe",
@@ -331,7 +331,7 @@ export const FULL_MENU: MenuCategory[] = [
         name: "French Toast",
         description: "Brioche, cinnamon, served with butter and syrup.",
         price: "Rs 750",
-        photo: "/assets/pastry.png",
+        photo: "/assets/pastry.webp",
       },
       {
         name: "Granola & Yogurt",
@@ -396,7 +396,7 @@ export const FULL_MENU: MenuCategory[] = [
         description: "Baked fresh every morning, served warm.",
         price: "Rs 450",
         tags: ["Bestseller"],
-        photo: "/assets/pastry.png",
+        photo: "/assets/pastry.webp",
       },
       {
         name: "Butter Croissant",
@@ -544,8 +544,8 @@ export const GALLERY_MEDIA: GalleryMedia[] = [
     alt: "Coffee beans roasting, close up",
   },
   { type: "image", src: "/assets/cup.webp", orientation: "vertical", caption: "Flat white, morning light", alt: "Flat white on the counter in morning light" },
-  { type: "image", src: "/assets/pastry.png", orientation: "horizontal", alt: "Pastel de nata, fresh from the oven" },
-  { type: "image", src: "/assets/bean.png", orientation: "horizontal", caption: "Single-origin, Ethiopia", alt: "Roasted Arabica beans, close up" },
+  { type: "image", src: "/assets/pastry.webp", orientation: "horizontal", alt: "Pastel de nata, fresh from the oven" },
+  { type: "image", src: "/assets/bean.webp", orientation: "horizontal", caption: "Single-origin, Ethiopia", alt: "Roasted Arabica beans, close up" },
   { type: "image", src: "/assets/cup.webp", orientation: "vertical", alt: "Cortado on a wooden tray" },
   {
     type: "video",
@@ -555,9 +555,9 @@ export const GALLERY_MEDIA: GalleryMedia[] = [
     caption: "Espresso, pulled to order",
     alt: "Espresso shot pulling at the bar",
   },
-  { type: "image", src: "/assets/pastry.png", orientation: "horizontal", alt: "The counter on a quiet morning" },
+  { type: "image", src: "/assets/pastry.webp", orientation: "horizontal", alt: "The counter on a quiet morning" },
   { type: "image", src: "/assets/cup.webp", orientation: "vertical", caption: "Cortado, counter seat", alt: "Cortado held at the counter" },
-  { type: "image", src: "/assets/bean.png", orientation: "horizontal", alt: "Green beans before roasting" },
+  { type: "image", src: "/assets/bean.webp", orientation: "horizontal", alt: "Green beans before roasting" },
   { type: "image", src: "/assets/cup.webp", orientation: "vertical", alt: "Latte art, close up" },
   {
     type: "video",
@@ -566,9 +566,9 @@ export const GALLERY_MEDIA: GalleryMedia[] = [
     orientation: "horizontal",
     alt: "Milk steaming for a flat white",
   },
-  { type: "image", src: "/assets/bean.png", orientation: "horizontal", caption: "The roastery", alt: "Bags of roasted beans on the shelf" },
+  { type: "image", src: "/assets/bean.webp", orientation: "horizontal", caption: "The roastery", alt: "Bags of roasted beans on the shelf" },
   { type: "image", src: "/assets/cup.webp", orientation: "vertical", caption: "Cold brew, iced", alt: "Cold brew in a tall glass" },
-  { type: "image", src: "/assets/pastry.png", orientation: "horizontal", caption: "Pastel de nata, fresh", alt: "Pastries on the display stand" },
+  { type: "image", src: "/assets/pastry.webp", orientation: "horizontal", caption: "Pastel de nata, fresh", alt: "Pastries on the display stand" },
   { type: "image", src: "/assets/cup.webp", orientation: "vertical", alt: "Mocha on the bar" },
   {
     type: "video",
@@ -578,8 +578,8 @@ export const GALLERY_MEDIA: GalleryMedia[] = [
     caption: "Steaming milk",
     alt: "Steaming milk for a latte",
   },
-  { type: "image", src: "/assets/bean.png", orientation: "horizontal", alt: "The grinder at the bar" },
-  { type: "image", src: "/assets/pastry.png", orientation: "horizontal", caption: "Closing up, evening", alt: "The counter at closing time" },
+  { type: "image", src: "/assets/bean.webp", orientation: "horizontal", alt: "The grinder at the bar" },
+  { type: "image", src: "/assets/pastry.webp", orientation: "horizontal", caption: "Closing up, evening", alt: "The counter at closing time" },
 ];
 
 export const CAFE = {
@@ -621,8 +621,8 @@ export const WEEKDAY_LABELS = [
 export const HOURS: DayHours[] = WEEKDAY_LABELS.map(() => ({ open: "08:00", close: "01:00" }));
 
 export const SPACE_PHOTOS = [
-  { src: "/assets/bean.png", alt: "The counter at Coffee Planet, DHA Phase 8" },
-  { src: "/assets/pastry.png", alt: "Pastry case by the window" },
+  { src: "/assets/bean.webp", alt: "The counter at Coffee Planet, DHA Phase 8" },
+  { src: "/assets/pastry.webp", alt: "Pastry case by the window" },
   { src: "/assets/cup.webp", alt: "A table by the entrance" },
 ];
 

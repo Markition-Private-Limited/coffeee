@@ -16,6 +16,10 @@ export default function CupRubberband({
     const el = ref.current;
     if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Pointer-hover effect only; on a touch device there's no hover to
+    // track, so skip the perpetual rAF loop entirely rather than running it
+    // forever for no visible effect.
+    if (!window.matchMedia("(pointer: fine)").matches) return;
 
     const target = { x: 0, y: 0 };
     const current = { x: 0, y: 0 };

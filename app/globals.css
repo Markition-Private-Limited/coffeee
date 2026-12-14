@@ -48,7 +48,7 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image: url("/assets/paper-pattern.png");
+  background-image: url("/assets/paper-pattern.webp");
   background-size: 240px 240px;
   background-repeat: repeat;
   opacity: 0.14;

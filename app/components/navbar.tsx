@@ -6,7 +6,6 @@ import { LogoMark } from "./logo-mark";
 const LINKS = [
   { label: "Menu", href: "/menu" },
   { label: "Gallery", href: "/gallery" },
-  { label: "Beans", href: "/#beans" },
   { label: "Location", href: "/location" },
 ];
 

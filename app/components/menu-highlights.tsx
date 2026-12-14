@@ -16,11 +16,11 @@ const TONE_TEXT: Record<MenuItem["tone"], string> = {
 
 const PHOTO: Record<string, string> = {
   "Flat White": "/assets/cup.webp",
-  "Cortado": "/assets/bean.png",
+  "Cortado": "/assets/bean.webp",
   "Spanish Latte": "/assets/cup.webp",
-  "Cold Brew": "/assets/pastry.png",
-  "Mocha": "/assets/bean.png",
-  "Pastel de Nata": "/assets/pastry.png",
+  "Cold Brew": "/assets/pastry.webp",
+  "Mocha": "/assets/bean.webp",
+  "Pastel de Nata": "/assets/pastry.webp",
 };
 
 function Card({

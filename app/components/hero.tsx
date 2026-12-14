@@ -139,7 +139,7 @@ export default function Hero() {
                 }
               >
                 <Image
-                  src="/assets/bean.png"
+                  src="/assets/bean.webp"
                   alt=""
                   fill
                   sizes="60px"
@@ -160,7 +160,7 @@ export default function Hero() {
               }
             >
               <Image
-                src="/assets/pastry.png"
+                src="/assets/pastry.webp"
                 alt=""
                 width={400}
                 height={340}
@@ -238,7 +238,7 @@ export default function Hero() {
                 </svg>
                 <div className="absolute inset-0 flex items-center justify-center p-6">
                   <Image
-                    src="/assets/bean-mark.png"
+                    src="/assets/bean-mark.webp"
                     alt=""
                     width={120}
                     height={120}

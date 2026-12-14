@@ -40,7 +40,7 @@ export default function OurStory() {
           className="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-mocha lg:aspect-[16/11]"
         >
           <Image
-            src="/assets/bean.png"
+            src="/assets/bean.webp"
             alt="Roasted Arabica beans at Coffee Planet"
             fill
             sizes="(min-width: 1024px) 55vw, 90vw"

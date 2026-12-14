@@ -18,7 +18,7 @@ export default function LocationPage() {
       <PageBanner
         title="Find Us"
         subtitle="DHA Phase 8, Karachi"
-        media={{ type: "image", src: "/assets/bean.png" }}
+        media={{ type: "image", src: "/assets/bean.webp" }}
       />
       <LocationContent />
       <SiteFooter />

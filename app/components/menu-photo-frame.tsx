@@ -17,7 +17,7 @@ function PhotoFallback({ tone }: { tone: PhotoTone }) {
       <div
         aria-hidden
         className="h-full w-full bg-repeat opacity-[0.12]"
-        style={{ backgroundImage: "url('/assets/bean-mark.png')", backgroundSize: "40px" }}
+        style={{ backgroundImage: "url('/assets/bean-mark.webp')", backgroundSize: "40px" }}
       />
     </div>
   );
