@@ -104,7 +104,7 @@ export default function Navbar({
           >
             <span
               aria-hidden
-              className="absolute inset-0 -z-10 origin-left scale-x-0 bg-white transition-transform duration-200 ease-out group-hover:scale-x-100"
+              className="absolute inset-0 -z-10 origin-left scale-x-0 rounded-full bg-white transition-transform duration-200 ease-out group-hover:scale-x-100"
             />
             <span className="relative">Find us</span>
           </a>
@@ -160,7 +160,7 @@ export default function Navbar({
             >
               <span
                 aria-hidden
-                className="absolute inset-0 -z-10 origin-left scale-x-0 bg-white transition-transform duration-200 ease-out group-hover:scale-x-100"
+                className="absolute inset-0 -z-10 origin-left scale-x-0 rounded-full bg-white transition-transform duration-200 ease-out group-hover:scale-x-100"
               />
               <span className="relative">Find us</span>
             </a>
