@@ -1,17 +1,17 @@
 // One-off script: builds the favicon / touch-icon / Android icons from the
 // real wordmark logo (logo.svg — the same "coffee planet" mark used in the
-// navbar), recolored white on a solid espresso background. Run with
+// navbar), recolored white on a solid ink background. Run with
 // `node scripts/generate-icons.mjs` whenever the logo changes.
 import fs from "node:fs";
 import sharp from "sharp";
 import path from "node:path";
 
-const ESPRESSO = { r: 0x4a, g: 0x1a, b: 0x03, alpha: 1 };
+const INK = { r: 0x11, g: 0x11, b: 0x11, alpha: 1 };
 const LOGO_SVG = path.join(process.cwd(), "public/assets/logo.svg");
 
 async function whiteLogo(width, height) {
   // Recolor the wordmark to solid white so it reads clearly against the
-  // dark espresso background at tiny sizes.
+  // dark ink background at tiny sizes.
   const svg = fs.readFileSync(LOGO_SVG, "utf8").replace('fill="currentColor"', 'fill="#ffffff"');
   return sharp(Buffer.from(svg), { density: 300 }).resize(width, height).png().toBuffer();
 }
@@ -26,7 +26,7 @@ async function icon(outputSize, markRatio, outPath) {
   const top = Math.round((outputSize - markH) / 2);
 
   await sharp({
-    create: { width: outputSize, height: outputSize, channels: 4, background: ESPRESSO },
+    create: { width: outputSize, height: outputSize, channels: 4, background: INK },
   })
     .composite([{ input: mark, left, top }])
     .png()

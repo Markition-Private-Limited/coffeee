@@ -69,7 +69,7 @@ export default function Navbar({
           ? { transform: hidden ? `translateY(-${navRowHeight}px)` : "translateY(0)" }
           : undefined
       }
-      className={`sticky top-0 z-50 overflow-hidden bg-espresso shadow-[0_8px_24px_-12px_rgba(0,0,0,0.45)] transition-[translate,transform] duration-300 ease-out motion-reduce:transition-none motion-reduce:translate-y-0 ${
+      className={`sticky top-0 z-50 overflow-hidden bg-ink shadow-[0_8px_24px_-12px_rgba(0,0,0,0.45)] transition-[translate,transform] duration-300 ease-out motion-reduce:transition-none motion-reduce:translate-y-0 ${
         stickyExtra ? "" : hidden ? "-translate-y-full" : "translate-y-0"
       }`}
     >
@@ -92,7 +92,7 @@ export default function Navbar({
               className="group relative py-1 text-sm font-semibold text-white/80 transition-colors hover:text-white"
             >
               {link.label}
-              <span className="absolute inset-x-0 -bottom-0.5 h-0.5 origin-left scale-x-0 bg-latte transition-transform duration-200 ease-out group-hover:scale-x-100" />
+              <span className="absolute inset-x-0 -bottom-0.5 h-0.5 origin-left scale-x-0 bg-white transition-transform duration-200 ease-out group-hover:scale-x-100" />
             </a>
           ))}
         </nav>
@@ -100,7 +100,7 @@ export default function Navbar({
         <div className="hidden lg:block">
           <a
             href="/location"
-            className="group relative isolate overflow-hidden rounded-full border-[1.5px] border-white/85 px-6 py-2.5 text-sm font-semibold text-white shadow-[0_0_10px_rgba(255,255,255,0.12)] transition-[transform,color] duration-150 ease-out hover:-translate-y-0.5 hover:text-espresso active:translate-y-0"
+            className="group relative isolate overflow-hidden rounded-full border-[1.5px] border-white/85 px-6 py-2.5 text-sm font-semibold text-white shadow-[0_0_10px_rgba(255,255,255,0.12)] transition-[transform,color] duration-150 ease-out hover:-translate-y-0.5 hover:text-ink active:translate-y-0"
           >
             <span
               aria-hidden
@@ -136,7 +136,7 @@ export default function Navbar({
       </div>
 
       <div
-        className={`relative grid overflow-hidden border-t border-white/10 bg-espresso transition-[grid-template-rows] duration-300 ease-out lg:hidden ${
+        className={`relative grid overflow-hidden border-t border-white/10 bg-ink transition-[grid-template-rows] duration-300 ease-out lg:hidden ${
           open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
         }`}
       >
@@ -156,7 +156,7 @@ export default function Navbar({
             <a
               href="/location"
               onClick={() => setOpen(false)}
-              className="group relative isolate mt-2 overflow-hidden rounded-full border-[1.5px] border-white/85 px-6 py-3 text-center text-sm font-semibold text-white transition-colors duration-150 ease-out hover:text-espresso"
+              className="group relative isolate mt-2 overflow-hidden rounded-full border-[1.5px] border-white/85 px-6 py-3 text-center text-sm font-semibold text-white transition-colors duration-150 ease-out hover:text-ink"
             >
               <span
                 aria-hidden

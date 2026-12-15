@@ -62,7 +62,7 @@ export default function PageBanner({
 
         <div
           aria-hidden
-          className="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/40 to-espresso/15"
+          className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/40 to-ink/15"
         />
         <div
           aria-hidden

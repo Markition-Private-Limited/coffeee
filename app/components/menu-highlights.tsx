@@ -3,15 +3,21 @@ import Reveal from "./reveal";
 import { MENU_ITEMS, type MenuItem } from "./home-data";
 
 const TONE_BG: Record<MenuItem["tone"], string> = {
-  espresso: "bg-espresso",
-  mocha: "bg-mocha",
-  latte: "bg-latte",
+  espresso: "bg-ink",
+  mocha: "bg-charcoal",
+  latte: "bg-white",
 };
 
 const TONE_TEXT: Record<MenuItem["tone"], string> = {
   espresso: "text-white",
   mocha: "text-white",
-  latte: "text-espresso",
+  latte: "text-ink",
+};
+
+const TONE_PILL: Record<MenuItem["tone"], string> = {
+  espresso: "bg-white/15",
+  mocha: "bg-white/15",
+  latte: "bg-ink/10",
 };
 
 const PHOTO: Record<string, string> = {
@@ -55,7 +61,9 @@ function Card({
           <p className="font-semibold">{item.name}</p>
           <p className="hidden text-xs opacity-80 sm:block">{item.note}</p>
         </div>
-        <span className="shrink-0 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold backdrop-blur-sm">
+        <span
+          className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold backdrop-blur-sm ${TONE_PILL[item.tone]}`}
+        >
           {item.price}
         </span>
       </div>
@@ -72,7 +80,7 @@ export default function MenuHighlights() {
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-xl">
             <Reveal variant="heading-rise">
-              <h2 className="text-4xl font-extrabold tracking-tight text-espresso sm:text-5xl">
+              <h2 className="text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">
                 Six worth ordering
               </h2>
             </Reveal>
@@ -85,11 +93,11 @@ export default function MenuHighlights() {
 
           <a
             href="/menu"
-            className="group relative isolate inline-flex shrink-0 items-center gap-2 overflow-hidden rounded-full border-2 border-espresso px-6 py-3 text-sm font-semibold text-espresso transition-[transform,color] duration-150 ease-out hover:-translate-y-0.5 hover:text-white active:translate-y-0"
+            className="group relative isolate inline-flex shrink-0 items-center gap-2 overflow-hidden rounded-full border-2 border-ink px-6 py-3 text-sm font-semibold text-ink transition-[transform,color] duration-150 ease-out hover:-translate-y-0.5 hover:text-white active:translate-y-0"
           >
             <span
               aria-hidden
-              className="absolute inset-0 -z-10 origin-left -skew-x-12 scale-x-0 bg-espresso transition-transform duration-500 ease-out group-hover:scale-x-110"
+              className="absolute inset-0 -z-10 origin-left -skew-x-12 scale-x-0 bg-ink transition-transform duration-500 ease-out group-hover:scale-x-110"
             />
             <span className="relative">See full menu</span>
             <svg

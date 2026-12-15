@@ -18,7 +18,7 @@ export default function GalleryPage() {
 
       <div className="mx-auto max-w-[1400px] px-6 pt-10 pb-8 sm:px-10 sm:pt-14 sm:pb-10 lg:px-16 lg:pt-16">
         <Reveal variant="heading-rise">
-          <h1 className="text-4xl font-extrabold tracking-tight text-espresso sm:text-5xl lg:text-6xl">
+          <h1 className="text-4xl font-extrabold tracking-tight text-ink sm:text-5xl lg:text-6xl">
             Gallery
           </h1>
         </Reveal>

@@ -70,8 +70,8 @@ export default function CategoryTabs({
               onClick={() => handleClick(category.id)}
               className={`shrink-0 rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors duration-150 ${
                 active === category.id
-                  ? "bg-espresso text-white"
-                  : "text-black/60 hover:text-espresso"
+                  ? "bg-ink text-white"
+                  : "text-black/60 hover:text-ink"
               }`}
             >
               {category.label}
@@ -94,7 +94,7 @@ export default function CategoryTabs({
             onChange={(e) => onQueryChange(e.target.value)}
             placeholder="Search the menu"
             aria-label="Search the menu"
-            className="w-full rounded-full border border-black/10 bg-white py-2 pr-4 pl-9 text-sm text-espresso placeholder:text-black/35 focus:border-espresso/40 focus:outline-none"
+            className="w-full rounded-full border border-black/10 bg-white py-2 pr-4 pl-9 text-sm text-ink placeholder:text-black/35 focus:border-ink/40 focus:outline-none"
           />
         </div>
       </div>

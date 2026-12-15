@@ -6,7 +6,7 @@ export default function CafeTeaser() {
   return (
     <section className="relative overflow-hidden py-20 sm:py-28">
       <div className="mx-auto max-w-[1400px] px-6 sm:px-10 lg:px-16">
-        <Reveal variant="fade-up" className="relative isolate overflow-hidden rounded-3xl bg-espresso">
+        <Reveal variant="fade-up" className="relative isolate overflow-hidden rounded-3xl bg-ink">
           <Image
             src="/assets/cup.webp"
             alt="Coffee Planet storefront"
@@ -14,7 +14,7 @@ export default function CafeTeaser() {
             sizes="90vw"
             className="object-cover opacity-30"
           />
-          <div aria-hidden className="absolute inset-0 bg-espresso/70" />
+          <div aria-hidden className="absolute inset-0 bg-ink/70" />
           <div
             aria-hidden
             className="absolute inset-0 opacity-[0.08] mix-blend-overlay"
@@ -42,7 +42,7 @@ export default function CafeTeaser() {
             <Reveal variant="fade-up" delayMs={160}>
               <a
                 href={CAFE.directionsHref}
-                className="group relative isolate inline-flex w-fit shrink-0 items-center gap-2 overflow-hidden rounded-full border-2 border-white px-7 py-3.5 text-sm font-semibold text-white transition-transform duration-150 ease-out hover:-translate-y-0.5 hover:text-espresso active:translate-y-0"
+                className="group relative isolate inline-flex w-fit shrink-0 items-center gap-2 overflow-hidden rounded-full border-2 border-white px-7 py-3.5 text-sm font-semibold text-white transition-transform duration-150 ease-out hover:-translate-y-0.5 hover:text-ink active:translate-y-0"
               >
                 <span
                   aria-hidden

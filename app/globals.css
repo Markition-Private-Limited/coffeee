@@ -15,8 +15,8 @@
 @theme {
   --color-black: #242021;
   --color-white: #ffffff;
-  --color-espresso: #4a1a03;
-  --color-mocha: #5e3420;
+  --color-ink: #111111;
+  --color-charcoal: #242021;
   --color-latte: #e8c9a0;
   --color-paper: #faf5ea;
   --font-sans: var(--font-kumbh-sans);
@@ -417,18 +417,18 @@ html.lenis body {
 
 .logo-glow {
   filter:
-    drop-shadow(0 0 1px rgba(255, 255, 255, 1))
-    drop-shadow(0 0 4px rgba(255, 255, 255, 0.7))
-    drop-shadow(0 0 10px rgba(232, 201, 160, 0.32));
+    drop-shadow(0 0 0.9px rgba(255, 255, 255, 0.9))
+    drop-shadow(0 0 3.6px rgba(255, 255, 255, 0.63))
+    drop-shadow(0 0 9px rgba(232, 201, 160, 0.29));
   transition: filter 0.2s ease-out;
 }
 
 .group:hover .logo-glow,
 .logo-glow:hover {
   filter:
-    drop-shadow(0 0 1.5px rgba(255, 255, 255, 1))
-    drop-shadow(0 0 6px rgba(255, 255, 255, 0.85))
-    drop-shadow(0 0 13px rgba(232, 201, 160, 0.4));
+    drop-shadow(0 0 1.35px rgba(255, 255, 255, 0.9))
+    drop-shadow(0 0 5.4px rgba(255, 255, 255, 0.77))
+    drop-shadow(0 0 11.7px rgba(232, 201, 160, 0.36));
 }
 
 @media (prefers-reduced-motion: no-preference) {

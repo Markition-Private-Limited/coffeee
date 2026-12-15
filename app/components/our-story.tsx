@@ -9,7 +9,7 @@ export default function OurStory() {
         <div className="flex flex-col gap-10">
           <div>
             <Reveal variant="heading-rise">
-              <h2 className="text-4xl font-extrabold tracking-tight text-espresso sm:text-5xl">
+              <h2 className="text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">
                 Our story
               </h2>
             </Reveal>
@@ -21,11 +21,11 @@ export default function OurStory() {
             </Reveal>
           </div>
 
-          <dl className="grid grid-cols-3 gap-6 border-t border-espresso/15 pt-6">
+          <dl className="grid grid-cols-3 gap-6 border-t border-ink/15 pt-6">
             {STORY_FACTS.map((fact, i) => (
               <Reveal key={fact.label} variant="heading-rise" delayMs={120 + i * 60}>
                 <div>
-                  <dt className="text-3xl font-extrabold text-espresso sm:text-4xl">
+                  <dt className="text-3xl font-extrabold text-ink sm:text-4xl">
                     {fact.value}
                   </dt>
                   <dd className="mt-1 text-sm text-black/60">{fact.label}</dd>
@@ -37,7 +37,7 @@ export default function OurStory() {
 
         <Reveal
           variant="scale-in"
-          className="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-mocha lg:aspect-[16/11]"
+          className="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-charcoal lg:aspect-[16/11]"
         >
           <Image
             src="/assets/bean.webp"

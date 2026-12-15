@@ -8,7 +8,7 @@ export type PhotoTone = "espresso" | "mocha" | "latte";
 const FALLBACK_BG: Record<PhotoTone, string> = {
   espresso: "bg-latte",
   mocha: "bg-latte",
-  latte: "bg-espresso",
+  latte: "bg-ink",
 };
 
 function PhotoFallback({ tone }: { tone: PhotoTone }) {

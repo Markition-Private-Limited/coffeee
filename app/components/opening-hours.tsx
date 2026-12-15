@@ -81,13 +81,13 @@ export default function OpeningHours() {
   return (
     <div>
       <div className="flex items-center gap-3">
-        <h2 className="text-2xl font-extrabold tracking-tight text-espresso sm:text-3xl">
+        <h2 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
           Opening hours
         </h2>
         {status && (
           <span
             className={`flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold tracking-wide uppercase ${
-              status.isOpen ? "bg-espresso text-white" : "bg-black/70 text-white"
+              status.isOpen ? "bg-ink text-white" : "bg-black/70 text-white"
             }`}
           >
             <span
@@ -99,14 +99,14 @@ export default function OpeningHours() {
         )}
       </div>
 
-      <ul className="mt-5 flex flex-col divide-y divide-espresso/10 overflow-hidden rounded-2xl border border-espresso/10 bg-paper">
+      <ul className="mt-5 flex flex-col divide-y divide-ink/10 overflow-hidden rounded-2xl border border-ink/10 bg-paper">
         {WEEKDAY_LABELS.map((label, i) => {
           const isToday = status?.todayIndex === i;
           return (
             <li
               key={label}
               className={`flex items-center justify-between px-5 py-3 text-sm sm:text-base ${
-                isToday ? "bg-espresso text-white" : "text-espresso/80"
+                isToday ? "bg-ink text-white" : "text-ink/80"
               }`}
             >
               <span className={isToday ? "font-semibold" : ""}>{label}</span>

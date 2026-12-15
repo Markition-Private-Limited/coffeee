@@ -25,11 +25,11 @@ function CopyAddressButton() {
     <button
       type="button"
       onClick={handleCopy}
-      className="group relative isolate inline-flex w-fit shrink-0 items-center gap-2 overflow-hidden rounded-full border-2 border-espresso px-6 py-3 text-sm font-semibold text-espresso transition-[transform,color] duration-150 ease-out hover:-translate-y-0.5 hover:text-white active:translate-y-0"
+      className="group relative isolate inline-flex w-fit shrink-0 items-center gap-2 overflow-hidden rounded-full border-2 border-ink px-6 py-3 text-sm font-semibold text-ink transition-[transform,color] duration-150 ease-out hover:-translate-y-0.5 hover:text-white active:translate-y-0"
     >
       <span
         aria-hidden
-        className="absolute inset-0 -z-10 origin-left -skew-x-12 scale-x-0 bg-espresso transition-transform duration-500 ease-out group-hover:scale-x-110"
+        className="absolute inset-0 -z-10 origin-left -skew-x-12 scale-x-0 bg-ink transition-transform duration-500 ease-out group-hover:scale-x-110"
       />
       <span className="relative">{copied ? "Copied" : "Copy address"}</span>
     </button>
@@ -89,7 +89,7 @@ function TouchLink({
   return (
     <a
       href={href}
-      className="group flex items-center gap-2 rounded-full border border-espresso/20 px-5 py-2.5 text-sm font-semibold text-espresso transition-colors duration-150 ease-out hover:border-espresso hover:bg-espresso hover:text-white"
+      className="group flex items-center gap-2 rounded-full border border-ink/20 px-5 py-2.5 text-sm font-semibold text-ink transition-colors duration-150 ease-out hover:border-ink hover:bg-ink hover:text-white"
     >
       {icon}
       {label}
@@ -103,7 +103,7 @@ export default function LocationContent() {
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-16">
         <Reveal variant="fade-up">
           <div>
-            <h2 className="text-3xl font-extrabold tracking-tight text-espresso sm:text-4xl">
+            <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
               {LOCATION.line1}
             </h2>
             <p className="mt-1 text-xl text-black/70">{LOCATION.line2}</p>
@@ -114,7 +114,7 @@ export default function LocationContent() {
                 href={LOCATION.directionsHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative isolate inline-flex w-fit shrink-0 items-center gap-2 overflow-hidden rounded-full border-2 border-espresso bg-espresso px-6 py-3 text-sm font-semibold text-white transition-[transform,color] duration-150 ease-out hover:-translate-y-0.5 hover:text-espresso active:translate-y-0"
+                className="group relative isolate inline-flex w-fit shrink-0 items-center gap-2 overflow-hidden rounded-full border-2 border-ink bg-ink px-6 py-3 text-sm font-semibold text-white transition-[transform,color] duration-150 ease-out hover:-translate-y-0.5 hover:text-ink active:translate-y-0"
               >
                 <span
                   aria-hidden
@@ -140,7 +140,7 @@ export default function LocationContent() {
 
       <div className="mt-16 sm:mt-20">
         <Reveal variant="heading-rise">
-          <h2 className="text-2xl font-extrabold tracking-tight text-espresso sm:text-3xl">
+          <h2 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
             The space
           </h2>
         </Reveal>
@@ -164,8 +164,8 @@ export default function LocationContent() {
         </div>
       </div>
 
-      <div className="mt-12 flex flex-col gap-5 rounded-2xl bg-latte/35 px-6 py-6 sm:mt-16 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-        <span className="text-sm font-semibold tracking-wide text-espresso/70 uppercase">
+      <div className="mt-12 flex flex-col gap-5 rounded-2xl bg-white px-6 py-6 ring-1 ring-ink/10 sm:mt-16 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <span className="text-sm font-semibold tracking-wide text-ink/70 uppercase">
           Get in touch
         </span>
         <div className="flex flex-wrap items-center gap-3">

@@ -153,7 +153,7 @@ export default function Gallery() {
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-xl">
             <Reveal variant="heading-rise">
-              <h2 className="text-4xl font-extrabold tracking-tight text-espresso sm:text-5xl">
+              <h2 className="text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">
                 Around the counter
               </h2>
             </Reveal>
@@ -166,11 +166,11 @@ export default function Gallery() {
 
           <a
             href="/gallery"
-            className="group relative isolate inline-flex shrink-0 items-center gap-2 overflow-hidden rounded-full border-2 border-espresso px-6 py-3 text-sm font-semibold text-espresso transition-[transform,color] duration-150 ease-out hover:-translate-y-0.5 hover:text-white active:translate-y-0"
+            className="group relative isolate inline-flex shrink-0 items-center gap-2 overflow-hidden rounded-full border-2 border-ink px-6 py-3 text-sm font-semibold text-ink transition-[transform,color] duration-150 ease-out hover:-translate-y-0.5 hover:text-white active:translate-y-0"
           >
             <span
               aria-hidden
-              className="absolute inset-0 -z-10 origin-left -skew-x-12 scale-x-0 bg-espresso transition-transform duration-500 ease-out group-hover:scale-x-110"
+              className="absolute inset-0 -z-10 origin-left -skew-x-12 scale-x-0 bg-ink transition-transform duration-500 ease-out group-hover:scale-x-110"
             />
             <span className="relative">View gallery</span>
             <svg

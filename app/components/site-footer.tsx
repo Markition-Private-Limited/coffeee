@@ -35,7 +35,7 @@ function SocialLink({
     <a
       href={href}
       aria-label={label}
-      className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/70 transition-all duration-150 ease-out hover:-translate-y-0.5 hover:border-white/0 hover:bg-latte hover:text-espresso"
+      className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/70 transition-all duration-150 ease-out hover:-translate-y-0.5 hover:border-white/0 hover:bg-latte hover:text-ink"
     >
       {children}
     </a>
@@ -44,7 +44,7 @@ function SocialLink({
 
 export default function SiteFooter() {
   return (
-    <footer className="relative overflow-hidden bg-espresso text-white">
+    <footer className="relative overflow-hidden bg-ink text-white">
       <div
         aria-hidden
         className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent"

@@ -36,7 +36,7 @@ export async function renderOgImage({ pageName, tagline }: { pageName: string; t
         }}
       >
         <svg viewBox="78 376 1331 778" width={260} height={152} style={{ marginBottom: 56 }}>
-          <path fill="#4a1a03" d={logoPath} />
+          <path fill="#111111" d={logoPath} />
         </svg>
         <div
           style={{
@@ -44,7 +44,7 @@ export async function renderOgImage({ pageName, tagline }: { pageName: string; t
             fontSize: 72,
             fontFamily: "Kumbh Sans",
             fontWeight: 700,
-            color: "#4a1a03",
+            color: "#111111",
             textAlign: "center",
             lineHeight: 1.1,
           }}
@@ -58,7 +58,7 @@ export async function renderOgImage({ pageName, tagline }: { pageName: string; t
             fontSize: 34,
             fontFamily: "Kumbh Sans",
             fontWeight: 700,
-            color: "#5e3420",
+            color: "#242021",
             textAlign: "center",
           }}
         >

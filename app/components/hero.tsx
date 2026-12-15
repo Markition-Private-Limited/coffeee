@@ -12,7 +12,7 @@ function KarachiSelection() {
     <span className="relative inline-block">
       <span
         aria-hidden
-        className="e-highlight pointer-events-none absolute inset-y-[0.04em] -inset-x-[0.05em] -z-10 -rotate-[1.2deg] rounded-[0.1em] bg-mocha"
+        className="e-highlight pointer-events-none absolute inset-y-[0.03em] -inset-x-[0.035em] -z-10 -rotate-[1.2deg] rounded-[0.08em] bg-charcoal"
       />
       <span className="relative text-paper">Karachi.</span>
     </span>
@@ -42,8 +42,8 @@ function Ticker({
     <div
       className={`e-ticker flex w-full overflow-hidden rounded-full py-4 shadow-xl ring-1 sm:py-5 ${
         tone === "dark"
-          ? "bg-espresso text-white ring-white/10"
-          : "bg-latte text-espresso ring-espresso/10"
+          ? "bg-ink text-white ring-white/10"
+          : "bg-white text-ink ring-ink/10"
       }`}
     >
       <div
@@ -93,12 +93,12 @@ export default function Hero() {
       <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-10 px-6 py-10 sm:gap-12 sm:px-10 sm:py-14 desktop:grid-cols-2 desktop:items-center desktop:gap-10 desktop:py-16 desktop:px-16">
         {/* Text column */}
         <div className="flex max-w-2xl flex-col items-start gap-5 sm:gap-6">
-          <h1 className="text-5xl leading-[0.95] font-extrabold tracking-tight text-espresso sm:text-7xl desktop:text-8xl">
+          <h1 className="text-4xl leading-[1.03] font-extrabold tracking-tight text-ink sm:text-6xl desktop:text-[4.25rem]">
             <span className="block overflow-hidden pb-1">
-              <span className="e-line e-line-1 block">Coffee Planet</span>
+              <span className="e-line e-line-1 block whitespace-nowrap">Coffee Planet</span>
             </span>
             <span className="block overflow-hidden pb-1">
-              <span className="e-line e-line-2 block">
+              <span className="e-line e-line-2 block desktop:whitespace-nowrap">
                 now in <KarachiSelection />
               </span>
             </span>
@@ -112,7 +112,7 @@ export default function Hero() {
           <div className="e-buttons flex flex-wrap items-center gap-4 pt-2">
             <a
               href="#menu"
-              className="group relative isolate overflow-hidden rounded-full border-2 border-espresso bg-espresso px-7 py-3.5 text-sm font-semibold text-white transition-[transform,color] duration-150 ease-out hover:-translate-y-0.5 hover:text-espresso active:translate-y-0"
+              className="group relative isolate overflow-hidden rounded-full border-2 border-ink bg-ink px-7 py-3.5 text-sm font-semibold text-white transition-[transform,color] duration-150 ease-out hover:-translate-y-0.5 hover:text-ink active:translate-y-0"
             >
               <span
                 aria-hidden
@@ -122,11 +122,11 @@ export default function Hero() {
             </a>
             <a
               href="#visit"
-              className="group relative isolate overflow-hidden rounded-full border-2 border-espresso px-7 py-3.5 text-sm font-semibold text-espresso transition-[transform,color] duration-150 ease-out hover:-translate-y-0.5 hover:text-white active:translate-y-0"
+              className="group relative isolate overflow-hidden rounded-full border-2 border-ink px-7 py-3.5 text-sm font-semibold text-ink transition-[transform,color] duration-150 ease-out hover:-translate-y-0.5 hover:text-white active:translate-y-0"
             >
               <span
                 aria-hidden
-                className="absolute inset-0 -z-10 origin-left -skew-x-12 scale-x-0 bg-espresso transition-transform duration-500 ease-out group-hover:scale-x-110"
+                className="absolute inset-0 -z-10 origin-left -skew-x-12 scale-x-0 bg-ink transition-transform duration-500 ease-out group-hover:scale-x-110"
               />
               <span className="relative">Find us</span>
             </a>
@@ -137,7 +137,7 @@ export default function Hero() {
         <div className="relative mx-auto w-full max-w-[360px] sm:max-w-[440px] desktop:mx-0 desktop:ml-auto desktop:max-w-[460px]">
           <div className="relative aspect-[4/5] w-full">
             {/* Arch */}
-            <div className="e-arch absolute inset-x-[5%] bottom-0 h-[83%] rounded-t-[999px] bg-espresso/85" />
+            <div className="e-arch absolute inset-x-[5%] bottom-0 h-[83%] rounded-t-[999px] bg-ink/85" />
 
             {/* Beans scattered */}
             {BEANS.map((bean, i) => (
@@ -216,7 +216,7 @@ export default function Hero() {
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     pathLength={1}
-                    className="stroke-espresso transition-[stroke-dashoffset] duration-700 ease-out [stroke-dasharray:1] [stroke-dashoffset:1] group-hover:[stroke-dashoffset:0]"
+                    className="stroke-ink transition-[stroke-dashoffset] duration-700 ease-out [stroke-dasharray:1] [stroke-dashoffset:1] group-hover:[stroke-dashoffset:0]"
                   />
                   <path
                     d="M35,24 L22,24 L22,37"
@@ -224,11 +224,11 @@ export default function Hero() {
                     strokeWidth="2.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    className="stroke-espresso opacity-0 transition-opacity delay-[700ms] duration-200 group-hover:opacity-100"
+                    className="stroke-ink opacity-0 transition-opacity delay-[700ms] duration-200 group-hover:opacity-100"
                   />
                 </svg>
 
-                <div className="pointer-events-none absolute -top-28 left-0 w-36 -rotate-6 scale-90 rounded-xl border border-espresso/15 bg-white px-4 py-3 text-center text-xs leading-snug font-semibold text-espresso opacity-0 shadow-xl transition-all delay-[900ms] duration-400 ease-out group-hover:scale-100 group-hover:opacity-100 sm:w-40 sm:text-sm">
+                <div className="pointer-events-none absolute -top-28 left-0 w-36 -rotate-6 scale-90 rounded-xl border border-ink/15 bg-white px-4 py-3 text-center text-xs leading-snug font-semibold text-ink opacity-0 shadow-xl transition-all delay-[900ms] duration-400 ease-out group-hover:scale-100 group-hover:opacity-100 sm:w-40 sm:text-sm">
                   Brewed fresh,
                   <br />
                   minutes ago.
@@ -239,7 +239,7 @@ export default function Hero() {
             {/* Rotating badge — attached to the arch's top corner on tablet
                 portrait; pinned back to its original spot on desktop. */}
             <div className="e-badge absolute top-[0%] left-[70%] h-20 w-20 sm:top-[10%] sm:left-[76%] sm:h-28 sm:w-28 desktop:top-[0%]! desktop:left-[70%]! desktop:h-24! desktop:w-24!">
-              <div className="relative h-full w-full rounded-full bg-latte shadow-lg ring-4 ring-white">
+              <div className="relative h-full w-full rounded-full bg-white shadow-lg ring-4 ring-ink/10">
                 <svg
                   viewBox="0 0 200 200"
                   className="e-badge-ring absolute inset-0 h-full w-full"
@@ -249,7 +249,7 @@ export default function Hero() {
                     d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"
                     fill="none"
                   />
-                  <text fill="var(--color-espresso)" fontSize="13.5" fontWeight="600" letterSpacing="1.5">
+                  <text fill="var(--color-ink)" fontSize="13.5" fontWeight="600" letterSpacing="1.5">
                     <textPath
                       href="#badge-ring-path"
                       startOffset="0%"
@@ -278,7 +278,7 @@ export default function Hero() {
               <div className="aspect-[9/19] w-full rounded-[0.9rem] border-[3px] border-black bg-black p-0.5 shadow-2xl">
                 <div className="relative h-full w-full overflow-hidden rounded-[0.6rem] bg-latte">
                   {/* Client to supply a real photo here */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-mocha/40 via-latte to-espresso/30" />
+                  <div className="absolute inset-0 bg-gradient-to-br from-charcoal/40 via-latte to-ink/30" />
                   <div className="absolute top-0.5 left-1/2 h-0.5 w-4 -translate-x-1/2 rounded-full bg-black/80" />
                 </div>
               </div>

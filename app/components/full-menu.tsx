@@ -3,10 +3,10 @@ import { MenuPhotoFrame } from "./menu-photo-frame";
 import type { FullMenuItem, MenuCategory, MenuTag } from "./home-data";
 
 const TAG_STYLE: Record<MenuTag, string> = {
-  New: "bg-mocha/10 text-mocha",
-  Bestseller: "bg-espresso/10 text-espresso",
-  Iced: "bg-latte/40 text-espresso",
-  Hot: "bg-espresso/10 text-espresso",
+  New: "bg-charcoal/10 text-charcoal",
+  Bestseller: "bg-ink/10 text-ink",
+  Iced: "bg-latte/40 text-ink",
+  Hot: "bg-ink/10 text-ink",
 };
 
 function ItemCard({
@@ -28,9 +28,9 @@ function ItemCard({
 
       <div className="flex flex-1 flex-col gap-2 pt-3">
         <div className="flex items-start justify-between gap-3">
-          <h3 className="font-semibold text-espresso">{item.name}</h3>
+          <h3 className="font-semibold text-ink">{item.name}</h3>
           {item.price && (
-            <span className="shrink-0 text-sm font-semibold text-espresso">{item.price}</span>
+            <span className="shrink-0 text-sm font-semibold text-ink">{item.price}</span>
           )}
         </div>
 
@@ -56,7 +56,7 @@ function ItemCard({
             {item.sizes.map((size) => (
               <div key={size.label} className="flex items-baseline gap-1.5 text-sm">
                 <span className="text-black/40">{size.label}</span>
-                <span className="font-semibold text-espresso">{size.price}</span>
+                <span className="font-semibold text-ink">{size.price}</span>
               </div>
             ))}
           </div>
@@ -66,7 +66,7 @@ function ItemCard({
           type="button"
           tabIndex={-1}
           aria-hidden="true"
-          className="group/cart mt-auto flex w-fit items-center gap-1.5 overflow-hidden rounded-full border border-espresso/25 px-3 py-1.5 text-xs font-bold tracking-wide text-espresso uppercase transition-colors duration-150 group-hover:border-espresso group-hover:bg-espresso group-hover:text-white"
+          className="group/cart mt-auto flex w-fit items-center gap-1.5 overflow-hidden rounded-full border border-ink/25 px-3 py-1.5 text-xs font-bold tracking-wide text-ink uppercase transition-colors duration-150 group-hover:border-ink group-hover:bg-ink group-hover:text-white"
         >
           <svg viewBox="0 0 20 20" className="h-3.5 w-3.5 shrink-0" fill="none">
             <path
@@ -118,7 +118,7 @@ export default function FullMenu({
       {visible.map((category, i) => (
         <section key={category.id} id={category.id}>
           <Reveal variant="heading-rise">
-            <h2 className="text-3xl font-extrabold tracking-tight text-espresso sm:text-4xl">
+            <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
               {category.label}
             </h2>
           </Reveal>

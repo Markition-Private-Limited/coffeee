@@ -13,7 +13,7 @@ export default function NotFound() {
     <main>
       <Navbar />
       <div className="mx-auto flex max-w-[1400px] flex-col items-center px-6 py-32 text-center sm:px-10 lg:px-16">
-        <h1 className="text-4xl font-extrabold tracking-tight text-espresso sm:text-5xl">
+        <h1 className="text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">
           Page not found
         </h1>
         <p className="mt-4 max-w-md text-lg text-black/70">
@@ -21,11 +21,11 @@ export default function NotFound() {
         </p>
         <Link
           href="/"
-          className="group relative isolate mt-8 inline-flex w-fit items-center overflow-hidden rounded-full border-2 border-espresso px-6 py-3 text-sm font-semibold text-espresso transition-[transform,color] duration-150 ease-out hover:-translate-y-0.5 hover:text-white active:translate-y-0"
+          className="group relative isolate mt-8 inline-flex w-fit items-center overflow-hidden rounded-full border-2 border-ink px-6 py-3 text-sm font-semibold text-ink transition-[transform,color] duration-150 ease-out hover:-translate-y-0.5 hover:text-white active:translate-y-0"
         >
           <span
             aria-hidden
-            className="absolute inset-0 -z-10 origin-left -skew-x-12 scale-x-0 bg-espresso transition-transform duration-500 ease-out group-hover:scale-x-110"
+            className="absolute inset-0 -z-10 origin-left -skew-x-12 scale-x-0 bg-ink transition-transform duration-500 ease-out group-hover:scale-x-110"
           />
           <span className="relative">Back to home</span>
         </Link>

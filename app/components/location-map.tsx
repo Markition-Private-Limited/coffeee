@@ -15,7 +15,7 @@ export default function LocationMap() {
             href={LOCATION.directionsHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full bg-espresso px-6 py-2.5 text-sm font-semibold text-white transition-transform duration-150 ease-out hover:-translate-y-0.5 active:translate-y-0"
+            className="rounded-full bg-ink px-6 py-2.5 text-sm font-semibold text-white transition-transform duration-150 ease-out hover:-translate-y-0.5 active:translate-y-0"
           >
             Get directions
           </a>
