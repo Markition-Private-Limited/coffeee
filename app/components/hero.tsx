@@ -2,6 +2,23 @@ import Image from "next/image";
 import { BeanIcon } from "./bean-icon";
 import CupRubberband from "./cup-rubberband";
 
+// A solid marker-highlight behind "Karachi." — like a real highlighter
+// swipe, not a UI chrome box: one solid, slightly rotated block, drawn in
+// with a left-to-right stroke as part of the hero's entrance sequence (see
+// .e-highlight in globals.css). Reduced motion shows it instantly via the
+// sitewide `[data-enter] *` override.
+function KarachiSelection() {
+  return (
+    <span className="relative inline-block">
+      <span
+        aria-hidden
+        className="e-highlight pointer-events-none absolute inset-y-[0.04em] -inset-x-[0.05em] -z-10 -rotate-[1.2deg] rounded-[0.1em] bg-mocha"
+      />
+      <span className="relative text-paper">Karachi.</span>
+    </span>
+  );
+}
+
 const DRINKS = [
   "Flat White",
   "Cappuccino",
@@ -78,16 +95,18 @@ export default function Hero() {
         <div className="flex max-w-2xl flex-col items-start gap-5 sm:gap-6">
           <h1 className="text-5xl leading-[0.95] font-extrabold tracking-tight text-espresso sm:text-7xl desktop:text-8xl">
             <span className="block overflow-hidden pb-1">
-              <span className="e-line e-line-1 block">Coffee worth</span>
+              <span className="e-line e-line-1 block">Coffee Planet</span>
             </span>
             <span className="block overflow-hidden pb-1">
-              <span className="e-line e-line-2 block">the trip.</span>
+              <span className="e-line e-line-2 block">
+                now in <KarachiSelection />
+              </span>
             </span>
           </h1>
 
           <p className="e-copy max-w-md text-xl leading-snug text-black/80">
-            Small-batch beans roasted close by, pastries made the same
-            morning, and a counter that remembers your order.
+            Newly open in DHA Phase 8 — small-batch beans, pastries made the
+            same morning, and a counter that remembers your order.
           </p>
 
           <div className="e-buttons flex flex-wrap items-center gap-4 pt-2">
@@ -231,7 +250,12 @@ export default function Hero() {
                     fill="none"
                   />
                   <text fill="var(--color-espresso)" fontSize="13.5" fontWeight="600" letterSpacing="1.5">
-                    <textPath href="#badge-ring-path" startOffset="0%">
+                    <textPath
+                      href="#badge-ring-path"
+                      startOffset="0%"
+                      textLength="490"
+                      lengthAdjust="spacingAndGlyphs"
+                    >
                       FRESH ROASTED &bull; EVERY WEEK &bull; FRESH ROASTED &bull; EVERY WEEK &bull;
                     </textPath>
                   </text>

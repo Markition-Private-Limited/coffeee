@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { LogoMark } from "./logo-mark";
+import { LogoMarkOneLine } from "./logo-mark";
 
 const LINKS = [
   { label: "Home", href: "/" },
@@ -69,20 +69,19 @@ export default function Navbar({
           ? { transform: hidden ? `translateY(-${navRowHeight}px)` : "translateY(0)" }
           : undefined
       }
-      className={`sticky top-0 z-50 bg-paper/35 backdrop-blur-lg transition-[translate,transform] duration-300 ease-out motion-reduce:transition-none motion-reduce:translate-y-0 ${
+      className={`sticky top-0 z-50 overflow-hidden bg-espresso shadow-[0_8px_24px_-12px_rgba(0,0,0,0.45)] transition-[translate,transform] duration-300 ease-out motion-reduce:transition-none motion-reduce:translate-y-0 ${
         stickyExtra ? "" : hidden ? "-translate-y-full" : "translate-y-0"
       }`}
     >
+      <div aria-hidden className="navbar-grain pointer-events-none absolute inset-0" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-white/10" />
+
       <div
         ref={navRowRef}
-        className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-4 sm:px-10 lg:px-16"
+        className="relative mx-auto flex max-w-[1400px] items-center justify-between px-6 py-4 sm:px-10 lg:px-16"
       >
-        <a
-          href="/"
-          aria-label="Coffee Planet"
-          className="flex items-center text-espresso transition-opacity hover:opacity-80"
-        >
-          <LogoMark className="h-8 w-auto" />
+        <a href="/" aria-label="Coffee Planet" className="group flex items-center">
+          <LogoMarkOneLine className="logo-glow h-6 w-auto text-white sm:h-7" />
         </a>
 
         <nav className="hidden items-center gap-9 lg:flex">
@@ -90,10 +89,10 @@ export default function Navbar({
             <a
               key={link.label}
               href={link.href}
-              className="group relative py-1 text-sm font-semibold text-black/70 transition-colors hover:text-espresso"
+              className="group relative py-1 text-sm font-semibold text-white/80 transition-colors hover:text-white"
             >
               {link.label}
-              <span className="absolute inset-x-0 -bottom-0.5 h-0.5 origin-left scale-x-0 bg-espresso transition-transform duration-200 ease-out group-hover:scale-x-100" />
+              <span className="absolute inset-x-0 -bottom-0.5 h-0.5 origin-left scale-x-0 bg-latte transition-transform duration-200 ease-out group-hover:scale-x-100" />
             </a>
           ))}
         </nav>
@@ -101,9 +100,13 @@ export default function Navbar({
         <div className="hidden lg:block">
           <a
             href="/location"
-            className="rounded-full bg-espresso px-6 py-2.5 text-sm font-semibold text-white transition-transform duration-150 ease-out hover:-translate-y-0.5 active:translate-y-0"
+            className="group relative isolate overflow-hidden rounded-full border-[1.5px] border-white/85 px-6 py-2.5 text-sm font-semibold text-white shadow-[0_0_10px_rgba(255,255,255,0.12)] transition-[transform,color] duration-150 ease-out hover:-translate-y-0.5 hover:text-espresso active:translate-y-0"
           >
-            Find us
+            <span
+              aria-hidden
+              className="absolute inset-0 -z-10 origin-left scale-x-0 bg-white transition-transform duration-200 ease-out group-hover:scale-x-100"
+            />
+            <span className="relative">Find us</span>
           </a>
         </div>
 
@@ -115,17 +118,17 @@ export default function Navbar({
           className="relative flex h-10 w-10 flex-col items-center justify-center gap-1.5 lg:hidden"
         >
           <span
-            className={`h-0.5 w-6 bg-espresso transition-transform duration-200 ${
+            className={`h-0.5 w-6 bg-white transition-transform duration-200 ${
               open ? "translate-y-2 rotate-45" : ""
             }`}
           />
           <span
-            className={`h-0.5 w-6 bg-espresso transition-opacity duration-200 ${
+            className={`h-0.5 w-6 bg-white transition-opacity duration-200 ${
               open ? "opacity-0" : ""
             }`}
           />
           <span
-            className={`h-0.5 w-6 bg-espresso transition-transform duration-200 ${
+            className={`h-0.5 w-6 bg-white transition-transform duration-200 ${
               open ? "-translate-y-2 -rotate-45" : ""
             }`}
           />
@@ -133,18 +136,19 @@ export default function Navbar({
       </div>
 
       <div
-        className={`grid overflow-hidden border-t border-espresso/10 bg-paper transition-[grid-template-rows] duration-300 ease-out lg:hidden ${
+        className={`relative grid overflow-hidden border-t border-white/10 bg-espresso transition-[grid-template-rows] duration-300 ease-out lg:hidden ${
           open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
         }`}
       >
         <div className="min-h-0">
           <nav className="flex flex-col gap-1 px-6 py-4 sm:px-10">
+            <LogoMarkOneLine className="logo-glow mb-2 h-6 w-auto text-white" />
             {LINKS.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="rounded-lg px-2 py-3 text-base font-semibold text-black/80 transition-colors hover:bg-espresso/5 hover:text-espresso"
+                className="rounded-lg px-2 py-3 text-base font-semibold text-white/85 transition-colors hover:bg-white/5 hover:text-white"
               >
                 {link.label}
               </a>
@@ -152,9 +156,13 @@ export default function Navbar({
             <a
               href="/location"
               onClick={() => setOpen(false)}
-              className="mt-2 rounded-full bg-espresso px-6 py-3 text-center text-sm font-semibold text-white"
+              className="group relative isolate mt-2 overflow-hidden rounded-full border-[1.5px] border-white/85 px-6 py-3 text-center text-sm font-semibold text-white transition-colors duration-150 ease-out hover:text-espresso"
             >
-              Find us
+              <span
+                aria-hidden
+                className="absolute inset-0 -z-10 origin-left scale-x-0 bg-white transition-transform duration-200 ease-out group-hover:scale-x-100"
+              />
+              <span className="relative">Find us</span>
             </a>
           </nav>
         </div>

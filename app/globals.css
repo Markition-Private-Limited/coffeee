@@ -140,6 +140,13 @@ body::before {
     animation-fill-mode: both;
   }
 
+  /* "Karachi." marker highlight: one solid stroke, swiped in left-to-right
+     like a real highlighter pen. */
+  [data-enter] .e-highlight {
+    animation: highlight-swipe 0.45s cubic-bezier(0.65, 0, 0.35, 1) both;
+    animation-delay: calc(1.05s * var(--enter-speed));
+  }
+
   /* Page banner (shared across pages): a quicker version of the hero's
      title/copy entrance, done in under ~1s total. */
   [data-enter] .e-banner-title {
@@ -275,6 +282,15 @@ body::before {
   }
 }
 
+@keyframes highlight-swipe {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
 @keyframes marquee-left {
   from {
     transform: translateX(0);
@@ -393,4 +409,70 @@ html.lenis body {
   transition-property: overflow;
   transition-duration: 1ms;
   transition-behavior: allow-discrete;
+}
+
+/* ---------- Storefront-sign logo: white fill + soft layered glow ---------- */
+/* drop-shadow (not box-shadow) so the glow hugs the letterforms themselves,
+   never a rectangle, and never blurs the glyphs — only the shadow copies. */
+
+.logo-glow {
+  filter:
+    drop-shadow(0 0 1px rgba(255, 255, 255, 1))
+    drop-shadow(0 0 4px rgba(255, 255, 255, 0.7))
+    drop-shadow(0 0 10px rgba(232, 201, 160, 0.32));
+  transition: filter 0.2s ease-out;
+}
+
+.group:hover .logo-glow,
+.logo-glow:hover {
+  filter:
+    drop-shadow(0 0 1.5px rgba(255, 255, 255, 1))
+    drop-shadow(0 0 6px rgba(255, 255, 255, 0.85))
+    drop-shadow(0 0 13px rgba(232, 201, 160, 0.4));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .logo-glow {
+    animation: logo-sign-on 0.55s ease-out both;
+  }
+}
+
+@keyframes logo-sign-on {
+  0% {
+    opacity: 0;
+  }
+  14% {
+    opacity: 1;
+  }
+  22% {
+    opacity: 0.3;
+  }
+  30% {
+    opacity: 1;
+  }
+  40% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-glow {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* Faint grain on the dark navbar, matching the site's paper-texture
+   language instead of sitting perfectly flat. */
+.navbar-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  background-repeat: repeat;
+  mix-blend-mode: soft-light;
 }

@@ -1,4 +1,4 @@
-import { LogoMark } from "./logo-mark";
+import { LogoMark, LogoMarkOneLine } from "./logo-mark";
 import { FOOTER } from "./home-data";
 
 function InstagramIcon() {
@@ -51,15 +51,15 @@ export default function SiteFooter() {
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute top-1/2 left-1/2 w-[70vw] max-w-[760px] -translate-x-1/2 -translate-y-1/2 py-16"
+        className="pointer-events-none absolute top-1/2 left-1/2 h-[42%] -translate-x-1/2 -translate-y-1/2 sm:h-[90%]"
       >
-        <LogoMark className="h-auto w-full text-white opacity-[0.06]" />
+        <LogoMark className="h-full w-auto max-w-[88vw] text-white opacity-[0.035]" />
       </div>
 
       <div className="mx-auto max-w-[1400px] px-6 pt-16 pb-10 sm:px-10 lg:px-16 lg:pt-20">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
           <div className="flex flex-col gap-5">
-            <LogoMark className="h-10 w-auto self-start text-white" />
+            <LogoMarkOneLine className="logo-glow h-7 w-auto self-start text-white" />
             <p className="max-w-[26ch] text-white/60">
               Small-batch beans roasted close by, pastries made the same morning.
             </p>
