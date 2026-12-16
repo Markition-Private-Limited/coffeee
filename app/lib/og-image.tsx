@@ -31,7 +31,7 @@ export async function renderOgImage({ pageName, tagline }: { pageName: string; t
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#faf5ea",
+          backgroundColor: "#fafafa",
           padding: "80px",
         }}
       >

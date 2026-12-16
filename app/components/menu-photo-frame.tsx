@@ -6,8 +6,8 @@ export type PhotoTone = "espresso" | "mocha" | "latte";
 // against the card's own tone, so the frame still reads as deliberate,
 // never a gap. Shared by the homepage ordering section and the full menu.
 const FALLBACK_BG: Record<PhotoTone, string> = {
-  espresso: "bg-latte",
-  mocha: "bg-latte",
+  espresso: "bg-white",
+  mocha: "bg-white",
   latte: "bg-ink",
 };
 

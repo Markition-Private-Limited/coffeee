@@ -9,7 +9,7 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Specialty coffee, pastries and all-day food in DHA Phase 8, Karachi.",
     start_url: "/",
     display: "standalone",
-    background_color: "#faf5ea",
+    background_color: "#fafafa",
     theme_color: "#111111",
     icons: [
       { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
