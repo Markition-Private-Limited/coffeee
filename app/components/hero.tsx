@@ -1,6 +1,30 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { BeanIcon } from "./bean-icon";
 import CupRubberband from "./cup-rubberband";
+
+// Desktop only, once the hero's own entrance sequence has settled: the cup
+// and the phone mockup swap places, so the cup ends up small in the corner
+// and the phone becomes the big centerpiece. Driven by measuring both
+// elements' rendered boxes (not hardcoded pixels) so it holds up across
+// desktop viewport widths. Each travels a bowed, two-arc path (via the Web
+// Animations API, not a single CSS transition) so the pair visibly swing
+// past each other rather than just silently relocating — and each is scaled
+// uniformly (never stretched to fill the other's box) so the phone still
+// reads as a phone, not stretched into an iPad shape, once it's enlarged.
+const SWAP_DELAY_MS = 4000;
+const SWAP_DURATION_MS = 1100;
+const SWAP_EASING = "cubic-bezier(0.5, 0, 0.25, 1)";
+const DESKTOP_QUERY = "(min-width: 900px) and (min-height: 500px) and (orientation: landscape)";
+// A small settle once the swap lands: both land a touch taller, width
+// untouched — a quiet "it's settled into place" beat, not a resize.
+const SETTLE_HEIGHT_BUMP = 1.06;
+// After the swap: the phone sits a touch higher (5% of its own height), and
+// the cup lands a little bigger overall — a plain visual sign it's settled.
+const PHONE_UP_SHIFT = 0.05;
+const CUP_SIZE_BUMP = 1.12;
 
 // A solid marker-highlight behind "Karachi." — like a real highlighter
 // swipe, not a UI chrome box: one solid, slightly rotated block, drawn in
@@ -84,7 +108,184 @@ const BEANS = [
   { top: "88%", left: "80%", size: 32, rot: -30, delay: "1.50s", rollX: "50px", rollR: "90deg" },
 ];
 
+type Pose = { x: number; y: number; sx: number; sy: number };
+type SwapParams = {
+  cupHome: Pose;
+  cupSwapped: Pose;
+  frameHome: Pose;
+  frameSwapped: Pose;
+  // The bow offset each element's path swings through at its midpoint —
+  // same point whichever direction it's travelling, so reversing the swap
+  // reads as rewinding the same arc, not a different motion.
+  cupBow: { x: number; y: number };
+  frameBow: { x: number; y: number };
+};
+
+function poseToTransform(p: Pose) {
+  return `translate(${p.x}px, ${p.y}px) scale(${p.sx}, ${p.sy})`;
+}
+
+function midPose(a: Pose, b: Pose, bowX: number, bowY: number): Pose {
+  return {
+    x: (a.x + b.x) / 2 + bowX,
+    y: (a.y + b.y) / 2 + bowY,
+    sx: (a.sx + b.sx) / 2,
+    sy: (a.sy + b.sy) / 2,
+  };
+}
+
 export default function Hero() {
+  const cupRef = useRef<HTMLDivElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const [phoneSwapped, setPhoneSwapped] = useState(false);
+  // Geometry is measured once, while both elements are still at rest, then
+  // reused for every swap after — forward (the auto one, or a manual tap)
+  // and backward (tapping the small one to bring the big one home again).
+  const paramsRef = useRef<SwapParams | null>(null);
+  const cupAnimRef = useRef<Animation | null>(null);
+  const frameAnimRef = useRef<Animation | null>(null);
+  const isAnimatingRef = useRef(false);
+  const hasAutoRunRef = useRef(false);
+  const swappedStateRef = useRef(false);
+  // Lets the tap handler reach the imperative swap logic defined inside the
+  // effect below without re-running that effect on every render.
+  const toggleSwapRef = useRef<() => void>(() => {});
+  const handleToggle = () => toggleSwapRef.current();
+
+  useEffect(() => {
+    const cup = cupRef.current;
+    const frame = frameRef.current;
+    if (!cup || !frame) return;
+
+    function isDesktop() {
+      return window.matchMedia(DESKTOP_QUERY).matches;
+    }
+
+    function getParams(): SwapParams | null {
+      if (paramsRef.current) return paramsRef.current;
+      if (!cup || !frame) return null;
+
+      const cupRect = cup.getBoundingClientRect();
+      const frameRect = frame.getBoundingClientRect();
+      const cupCenter = { x: cupRect.left + cupRect.width / 2, y: cupRect.top + cupRect.height / 2 };
+      const frameCenter = { x: frameRect.left + frameRect.width / 2, y: frameRect.top + frameRect.height / 2 };
+
+      const dx = frameCenter.x - cupCenter.x;
+      const dy = frameCenter.y - cupCenter.y;
+      const dist = Math.hypot(dx, dy) || 1;
+      // A perpendicular nudge at the midpoint bows each path outward, so the
+      // two visibly swing past one another instead of sliding head-on.
+      const bow = Math.min(dist * 0.25, 160);
+      const perpX = (-dy / dist) * bow;
+      const perpY = (dx / dist) * bow;
+
+      // Each element keeps its own aspect ratio — scaled to fit inside the
+      // other's box, never stretched to fill it on both axes.
+      const cupScale = Math.min(frameRect.width / cupRect.width, frameRect.height / cupRect.height);
+      const frameScale = Math.min(cupRect.width / frameRect.width, cupRect.height / frameRect.height);
+
+      // The phone's landed spot, nudged up a touch; the cup's final size,
+      // nudged up a touch too (both axes, plus its own height-only settle).
+      // The 5% is of the phone's landed (post-scale) height, not its tiny
+      // pre-swap size — otherwise the shift all but disappears once it grows.
+      const frameFinalDy = -dy - frameRect.height * frameScale * PHONE_UP_SHIFT;
+      const cupFinalScaleX = cupScale * CUP_SIZE_BUMP;
+      const cupFinalScaleY = cupScale * CUP_SIZE_BUMP * SETTLE_HEIGHT_BUMP;
+
+      const params: SwapParams = {
+        cupHome: { x: 0, y: 0, sx: 1, sy: 1 },
+        cupSwapped: { x: dx, y: dy, sx: cupFinalScaleX, sy: cupFinalScaleY },
+        frameHome: { x: 0, y: 0, sx: 1, sy: 1 },
+        frameSwapped: { x: -dx, y: frameFinalDy, sx: frameScale, sy: frameScale * SETTLE_HEIGHT_BUMP },
+        cupBow: { x: perpX, y: perpY },
+        frameBow: { x: -perpX, y: -perpY },
+      };
+      paramsRef.current = params;
+      return params;
+    }
+
+    function playSwap(toSwapped: boolean) {
+      if (!cup || !frame || isAnimatingRef.current) return;
+      const params = getParams();
+      if (!params) return;
+      isAnimatingRef.current = true;
+
+      // Hand control from the (long-finished) entrance keyframes over to our
+      // own animation, so this doesn't fight their animation-fill-mode.
+      cup.style.animation = "none";
+      frame.style.animation = "none";
+
+      // Whichever is currently small keeps rendering above the big one.
+      cup.style.zIndex = toSwapped ? "20" : "10";
+      frame.style.zIndex = toSwapped ? "10" : "20";
+
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const cupFrom = toSwapped ? params.cupHome : params.cupSwapped;
+      const cupTo = toSwapped ? params.cupSwapped : params.cupHome;
+      const frameFrom = toSwapped ? params.frameHome : params.frameSwapped;
+      const frameTo = toSwapped ? params.frameSwapped : params.frameHome;
+
+      cupAnimRef.current?.cancel();
+      frameAnimRef.current?.cancel();
+
+      if (reduceMotion) {
+        cup.style.transform = poseToTransform(cupTo);
+        frame.style.transform = poseToTransform(frameTo);
+        setPhoneSwapped(toSwapped);
+        isAnimatingRef.current = false;
+        return;
+      }
+
+      const cupMid = midPose(cupFrom, cupTo, params.cupBow.x, params.cupBow.y);
+      const frameMid = midPose(frameFrom, frameTo, params.frameBow.x, params.frameBow.y);
+
+      const cupAnim = cup.animate(
+        [
+          { offset: 0, transform: poseToTransform(cupFrom) },
+          { offset: 0.5, transform: poseToTransform(cupMid) },
+          { offset: 1, transform: poseToTransform(cupTo) },
+        ],
+        { duration: SWAP_DURATION_MS, easing: SWAP_EASING, fill: "forwards" },
+      );
+      const frameAnim = frame.animate(
+        [
+          { offset: 0, transform: poseToTransform(frameFrom) },
+          { offset: 0.5, transform: poseToTransform(frameMid) },
+          { offset: 1, transform: poseToTransform(frameTo) },
+        ],
+        { duration: SWAP_DURATION_MS, easing: SWAP_EASING, fill: "forwards" },
+      );
+      cupAnimRef.current = cupAnim;
+      frameAnimRef.current = frameAnim;
+
+      cupAnim.onfinish = () => {
+        setPhoneSwapped(toSwapped);
+        isAnimatingRef.current = false;
+      };
+    }
+
+    toggleSwapRef.current = () => {
+      if (!isDesktop()) return;
+      hasAutoRunRef.current = true; // a manual tap counts as the swap having happened
+      playSwap(!swappedStateRef.current);
+      swappedStateRef.current = !swappedStateRef.current;
+    };
+
+    if (!isDesktop()) return;
+
+    const timer = window.setTimeout(() => {
+      // Belt-and-braces: this flag survives even if the effect somehow runs
+      // more than once (Strict Mode, Fast Refresh), so the auto-swap can
+      // only ever fire once — a manual tap afterwards is unaffected.
+      if (hasAutoRunRef.current) return;
+      hasAutoRunRef.current = true;
+      swappedStateRef.current = true;
+      playSwap(true);
+    }, SWAP_DELAY_MS);
+
+    return () => window.clearTimeout(timer);
+  }, []);
+
   return (
     <section
       data-enter
@@ -187,8 +388,13 @@ export default function Hero() {
               />
             </div>
 
-            {/* Cup */}
-            <div className="e-cup group absolute bottom-0 left-1/2 w-[86%] -translate-x-1/2">
+            {/* Cup — once swapped, tapping it (now the small, unhighlighted
+                corner item) brings the phone back home. */}
+            <div
+              ref={cupRef}
+              onClick={handleToggle}
+              className="e-cup group absolute bottom-0 left-1/2 w-[86%] -translate-x-1/2 desktop:cursor-pointer"
+            >
               <CupRubberband>
                 <Image
                   src="/assets/cup.webp"
@@ -273,12 +479,31 @@ export default function Hero() {
             </div>
 
             {/* Phone photo slot — stays in its small corner slot at every
-                breakpoint, same as on mobile and desktop. */}
-            <div className="e-frame absolute right-[1%] bottom-[2%] w-[15%] max-w-[64px]">
+                breakpoint, same as on mobile and desktop. On desktop it swaps
+                places with the cup once the hero settles (see effect above);
+                its placeholder tone shifts once that swap finishes, as a
+                plain visual sign the animation is done. Before the swap,
+                tapping it (the small, unhighlighted corner item) brings it
+                forward early. */}
+            <div
+              ref={frameRef}
+              onClick={handleToggle}
+              className="e-frame absolute right-[1%] bottom-[2%] w-[15%] max-w-[64px] desktop:cursor-pointer"
+            >
               <div className="aspect-[9/19] w-full rounded-[0.9rem] border-[3px] border-black bg-black p-0.5 shadow-2xl">
-                <div className="relative h-full w-full overflow-hidden rounded-[0.6rem] bg-latte">
+                <div
+                  className={`relative h-full w-full overflow-hidden rounded-[0.6rem] transition-colors duration-500 ${
+                    phoneSwapped ? "bg-white" : "bg-latte"
+                  }`}
+                >
                   {/* Client to supply a real photo here */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-charcoal/40 via-latte to-ink/30" />
+                  <div
+                    className={`absolute inset-0 bg-gradient-to-br transition-colors duration-500 ${
+                      phoneSwapped
+                        ? "from-white via-paper to-white/80"
+                        : "from-charcoal/40 via-latte to-ink/30"
+                    }`}
+                  />
                   <div className="absolute top-0.5 left-1/2 h-0.5 w-4 -translate-x-1/2 rounded-full bg-black/80" />
                 </div>
               </div>
